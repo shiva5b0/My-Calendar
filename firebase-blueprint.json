@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User account and settings data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "theme": { "enum": ["light", "dark", "system"] },
+            "notificationsEnabled": { "type": "boolean" },
+            "workStartTime": { "type": "string" },
+            "workEndTime": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "CalendarEvent": {
+      "title": "Calendar Event",
+      "description": "Individual calendar entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" },
+        "category": { "enum": ["meeting", "task", "focus", "personal", "birthday"] },
+        "priority": { "enum": ["low", "medium", "high"] },
+        "isAllDay": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "start", "end"]
+    },
+    "Birthday": {
+      "title": "Birthday",
+      "description": "Birthday reminder record",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "reminders": {
+          "type": "object",
+          "properties": {
+            "daily": { "type": "boolean" },
+            "weekly": { "type": "boolean" },
+            "monthly": { "type": "boolean" },
+            "yearly": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Root user profile document"
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": "CalendarEvent",
+      "description": "User internal events"
+    },
+    "/users/{userId}/birthdays/{birthdayId}": {
+      "schema": "Birthday",
+      "description": "User birthday reminders"
+    }
+  }
+}
